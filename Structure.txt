@@ -1,0 +1,17 @@
+kindle-fridge-board/
+├── .github/
+│   └── workflows/
+│       └── render.yml        # GitHub Actions 定时 + 推送自动触发配置
+├── data/
+│   └── board_data.yaml       # 核心数据文件（以后手机 App / 快捷指令直接改这个文件）
+├── templates/
+│   ├── base.css              # 专为 E-ink 墨水屏优化的高对比度黑白样式
+│   ├── page1_home.html       # 第 1 屏：天气 + 重要日期倒计时 + 精简待办
+│   ├── page2_recipe.html     # 第 2 屏：今日菜谱 + 备菜清单 + 详细步骤
+│   └── page3_lists.html      # 第 3 屏：完整待办事项 + 冰箱采购/缺货单
+├── output/                   # 自动生成的灰度 PNG 图片存放目录（供 Kindle 下载）
+│   ├── page1.png
+│   ├── page2.png
+│   └── page3.png
+├── render.py                 # 核心渲染脚本（拉取天气 + 解析 YAML + 截图转灰度）
+└── requirements.txt          # Python 依赖包列表

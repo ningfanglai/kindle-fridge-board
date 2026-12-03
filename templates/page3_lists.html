@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .list-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 28px;
+      padding: 12px 0;
+      border-bottom: 1px dashed #000;
+    }
+    .list-item:last-child { border-bottom: none; }
+    .done {
+      text-decoration: line-through;
+      opacity: 0.55;
+    }
+    .box {
+      width: 26px;
+      height: 26px;
+      border: 3px solid #000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="header-bar">
+      <div class="header-date">全量待办 & 冰箱采购</div>
+      <div class="header-tag">{{ now_date }}</div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">全部待办事项</div>
+      {% for t in all_todos %}
+      <div class="list-item {{ 'done' if t.done else '' }}">
+        <span class="box">{{ '✓' if t.done else '' }}</span>
+        <span>{{ t.text }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="card">
+      <div class="section-title">冰箱缺货采购单</div>
+      {% for s in shopping_list %}
+      <div class="list-item {{ 'done' if s.bought else '' }}">
+        <span class="box">{{ '✓' if s.bought else '' }}</span>
+        <span>{{ s.item }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span>◀ 菜谱页</span>
+    <span>[ {{ page_num }} / {{ total_pages }} {{ page_title }} ] · 更新于 {{ updated_at }}</span>
+    <span>主页 ▶</span>
+  </div>
+</body>
+</html>

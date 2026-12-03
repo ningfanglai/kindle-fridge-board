@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    .meal-title {
+      font-size: 38px;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .meal-sub {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .ing-list {
+      list-style: none;
+      font-size: 27px;
+      line-height: 1.65;
+    }
+    .ing-list li::before {
+      content: "□ ";
+      font-weight: 900;
+    }
+    .step-list {
+      padding-left: 34px;
+      font-size: 28px;
+      line-height: 1.65;
+      font-weight: 500;
+    }
+    .step-list li {
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div>
+    <div class="header-bar">
+      <div class="header-date">厨房菜谱便笺</div>
+      <div class="header-tag">{{ now_weekday }}</div>
+    </div>
+
+    <div class="meal-title">{{ recipe.meal_title }}</div>
+    <div class="meal-sub">⏱ {{ recipe.prep_time }}</div>
+
+    <div class="card">
+      <div class="section-title">备菜与调料清单</div>
+      <ul class="ing-list">
+        {% for ing in recipe.ingredients %}
+        <li>{{ ing }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="section-title">烹饪步骤</div>
+      <ol class="step-list">
+        {% for step in recipe.steps %}
+        <li>{{ step }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span>◀ 主页</span>
+    <span>[ {{ page_num }} / {{ total_pages }} {{ page_title }} ] · 更新于 {{ updated_at }}</span>
+    <span>完整清单 ▶</span>
+  </div>
+</body>
+</html>

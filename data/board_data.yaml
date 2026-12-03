@@ -1,0 +1,69 @@
+# 屏幕配置（拿到 Kindle 后根据实际型号修改，常见：758x1024 / 1072x1448 / 1236x1648）
+screen:
+  width: 1072
+  height: 1448
+
+# 天气配置（默认使用无需 API Key 的 Open-Meteo，填经纬度即可）
+weather:
+  city_name: "Auckland"
+  latitude: -36.8485
+  longitude: 174.7633
+  timezone: "Pacific/Auckland"
+
+# 重要日期提醒（支持每年循环 yearly: true 或指定单次日期）
+important_dates:
+  - title: "结婚纪念日"
+    date: "2026-12-20"
+    yearly: true
+  - title: "家庭全科体检"
+    date: "2026-12-15"
+    yearly: false
+  - title: "车辆 WOF 续检"
+    date: "2027-01-10"
+    yearly: true
+
+# 待办事项（done: true 自动加删除线；pin: true 会优先显示在第一屏主页）
+todos:
+  - text: "预约下周牙医洗牙"
+    done: false
+    pin: true
+  - text: "交本月电费与宽带账单"
+    done: false
+    pin: true
+  - text: "清理车库工具架"
+    done: false
+    pin: true
+  - text: "整理家庭照片备份到硬盘"
+    done: true
+    pin: false
+  - text: "给花园草坪补肥"
+    done: false
+    pin: false
+
+# 冰箱采购清单（显示在第 3 屏右侧）
+shopping_list:
+  - item: "全脂牛奶 2L"
+    bought: false
+  - item: "鸡蛋 12枚"
+    bought: false
+  - item: "番茄 / 洋葱"
+    bought: true
+  - item: "黄油 / 芝士片"
+    bought: false
+
+# 今日菜谱（显示在第 2 屏厨房模式）
+recipe:
+  meal_title: "晚餐：番茄炖牛腩 + 清炒西兰花"
+  prep_time: "准备 15 分钟 · 炖煮 50 分钟"
+  ingredients:
+    - "牛腩 500g（提前冷藏室解冻）"
+    - "成熟番茄 3 个（去皮切丁）"
+    - "洋葱 半个、姜片 4 片、蒜瓣 3 粒"
+    - "西兰花 1 颗（盐水浸泡 10 分钟）"
+    - "调料：生抽 2 勺、蚝油 1 勺、番茄酱 1 勺、冰糖 3 粒"
+  steps:
+    - "牛腩切 3cm 见方大块，冷水下锅加姜片和料酒，水开撇净浮沫后捞出温水洗净。"
+    - "热锅少油，下洋葱碎、姜蒜炒香，倒入一半番茄丁炒出红油汤汁。"
+    - "放入牛腩翻炒上色，加生抽、蚝油、番茄酱和冰糖，倒入没过食材的热水。"
+    - "小火慢炖 40 分钟后，倒入剩下另一半番茄块，继续炖 10 分钟收浓汤汁。"
+    - "另起一锅水烧开加少许盐和食用油，西兰花焯水 90 秒捞出装盘即可。"
